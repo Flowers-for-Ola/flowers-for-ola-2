@@ -80,7 +80,7 @@ const SWEEP_COLOR = C(255, 236, 200);
 
 /* ---------- material ids ---------- */
 const NONE_M = 0, PETAL_M = 1, POLLEN_M = 2, STEM_M = 3, LEAF_M = 4, SATIN_M = 5, MOTE_M = 6, SPARK_M = 7;
-const WORDS = [null, 'dayseyedaisybloom', 'sunlight', 'stem', 'leaf', 'satinribbon', '·*', '*+·'];
+const WORDS = [null, 'ola', 'sunlight', 'stem', 'leaf', 'satinribbon', '·*', '*+·'];
 
 /* ---------- frame state, kept in module scope so the splat loop stays cheap ---------- */
 
