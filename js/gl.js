@@ -148,9 +148,8 @@ void main() {
 
   /* contact shadow: what stands between this cell and the light */
   vec2 stepUV = uCell / uCanvas;
-  float z1 = textureLod(uPen, cellUV + uLightXY * stepUV * 2.2, 0.0).a;
-  float z2 = textureLod(uPen, cellUV + uLightXY * stepUV * 5.0, 0.0).a;
-  float sh = max(clamp((z1 - z) / 0.010, 0.0, 1.0) * 0.72, clamp((z2 - z) / 0.020, 0.0, 1.0) * 0.46);
+  float z1 = textureLod(uPen, cellUV + uLightXY * stepUV * 3.0, 0.0).a;
+  float sh = clamp((z1 - z) / 0.014, 0.0, 1.0) * 0.8;
   nook *= 1.0 - 0.55 * sh;
 
   float kind = floor(texture(uKind, cellUV).r * 255.0 + 0.5);
@@ -434,7 +433,7 @@ class Renderer {
     gl.uniform3fv(u.uRise, state.rise);
     gl.uniform1fv(u.uGrowAmt, state.grow);
     gl.uniform2fv(u.uSwayVec, state.sway);
-    gl.uniform1f(u.uPointSize, 3.8);
+    gl.uniform1f(u.uPointSize, 3.4);
     gl.uniform3fv(u.uLight, state.light);
     gl.uniform3fv(u.uHalf, state.half);
     gl.uniform3fv(u.uKeyCol, state.key);
