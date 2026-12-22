@@ -44,6 +44,7 @@ function addTube(curve, r, grown, seed) {
   const p0 = [0, 0, 0], p1 = [0, 0, 0], tan = [0, 0, 0];
   for (let s = 0; s <= SEG; s++) {
     const t = grown * s / SEG;
+    setGrow(curve[0], t, 0);
     splineAt(curve, t, p0);
     splineAt(curve, Math.min(1, t + 0.01), p1);
     unit3(p1[0] - p0[0], p1[1] - p0[1], p1[2] - p0[2], tan);
@@ -68,6 +69,7 @@ function addTube(curve, r, grown, seed) {
 /* ---------- leaves ---------- */
 
 function addLeaf(base, tip, width, bend, grown, light) {
+  setGrow(base, 0, 1);
   const span = [(tip[0] - base[0]) * grown, (tip[1] - base[1]) * grown, (tip[2] - base[2]) * grown];
   const length = Math.hypot(span[0], span[1], span[2]) || 0.01;
   const side = unit3(-span[1], span[0], 0, [0, 0, 0]);
@@ -101,6 +103,7 @@ function addLeaf(base, tip, width, bend, grown, light) {
 }
 
 function addBlossom(center, radius, count, r, light) {
+  setGrow(center, 0, 2);
   for (let b = 0; b < count; b++) {
     const dir = unit3(between(r, -1, 1), between(r, -1.3, 0.7), between(r, 0.2, 1.4), [0, 0, 0]);
     const size = 0.27 * radius;
@@ -137,6 +140,7 @@ function patchRows(rows, v) {
 function addSatin(rows, depth, bulge, folds, grown, isLoop, seed) {
   if (grown <= 0.01) return;
   const NU2 = isLoop ? 66 : 78, NV2 = isLoop ? 36 : 32;
+  setGrow(KNOT, 0, isLoop ? 3 : 4);
   const r = rng(seed);
   const ph = [r() * TAU, r() * TAU, r() * TAU, r() * TAU];
   const reach = isLoop ? 1 : grown;
@@ -182,6 +186,7 @@ function addSatin(rows, depth, bulge, folds, grown, isLoop, seed) {
 
 function addKnot(tied) {
   if (tied <= 0) return;
+  setGrow(KNOT, 0, 5);
   const NU2 = 44, NV2 = 26;
   const g = new Grid(NU2, NV2);
   for (let i = 0; i < NU2; i++) {

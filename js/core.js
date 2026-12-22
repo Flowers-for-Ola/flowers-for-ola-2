@@ -117,7 +117,10 @@ function beginFrame(light, dawn, dusk) {
   DAWN = dawn;
 }
 
+var RECORD = null;
+
 function splat(x, y, z, nx, ny, nz, ar, ag, ab, kind, glow, gloss, thin) {
+  if (typeof RECORD === 'function') { RECORD(x, y, z, nx, ny, nz, ar, ag, ab, kind, glow, gloss, thin, 0); return; }
   const px = (x * K + SX) | 0;
   const py = (y * K + SY) | 0;
   if (px < 0 || py < 0 || px >= SW || py >= SH) return;

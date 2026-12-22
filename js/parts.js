@@ -67,8 +67,15 @@ function setSway(phase) {
   SWX = Math.sin(phase) + 0.35 * Math.sin(2 * phase + 0.8);
   SWY = 0.32 * Math.sin(2 * phase + 1.9);
 }
+let G_PIVOT = [0, 0, 0], G_T = 0, G_CLASS = 6, G_GROUP = -1;
+function setGrow(pivot, t, cls) { G_PIVOT = pivot; G_T = t; G_CLASS = cls; }
+function setGroup(g) { G_GROUP = g; }
 function emit(x, y, z, nx, ny, nz, r, g, b, kind, glow, gloss, thin) {
   const a = SWAY_AMP[y < 0 ? 0 : y > 1499 ? 1499 : y | 0];
+  if (typeof RECORD === 'function') {
+    RECORD(x, y, z, nx, ny, nz, r, g, b, kind, glow || 0, gloss || 0, thin || 0, a, G_PIVOT, G_T, G_CLASS, G_GROUP);
+    return;
+  }
   splat(x + a * SWX, y + a * SWY, z, nx, ny, nz, r, g, b, kind, glow || 0, gloss || 0, thin || 0);
 }
 
